@@ -4,9 +4,10 @@ import java.net.DatagramSocket;
 
 public class UDPServer {
     public static void main(String[] args) {
+        DatagramSocket serverSocket = null;
         try {
+            serverSocket = new DatagramSocket(9876);
             // Crear socket UDP en el puerto 9876
-            DatagramSocket serverSocket = new DatagramSocket(9876);
             System.out.println("Servidor UDP escuchando en el puerto 9876...");
 
             byte[] buffer = new byte[1024];
@@ -57,6 +58,10 @@ public class UDPServer {
             serverSocket.close();
         } catch (IOException e) {
             System.err.println("Error en el servidor: " + e.getMessage());
+        } finally {
+            if (serverSocket != null && !serverSocket.isClosed()) {
+                serverSocket.close();
+            }
         }
     }
 }

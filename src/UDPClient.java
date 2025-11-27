@@ -6,8 +6,9 @@ import java.util.Scanner;
 
 public class UDPClient {
     public static void main(String[] args) {
+        DatagramSocket clientSocket = null;
         try {
-            DatagramSocket clientSocket = new DatagramSocket();
+            clientSocket = new DatagramSocket();
             InetAddress IPAddress = InetAddress.getByName("localhost");
             Scanner sc = new Scanner(System.in);
 
@@ -52,6 +53,10 @@ public class UDPClient {
             clientSocket.close();
         } catch (IOException e) {
             System.err.println("Error en el cliente: " + e.getMessage());
+        } finally {
+            if (clientSocket != null && !clientSocket.isClosed()) {
+                clientSocket.close();
+            }
         }
     }
 }
